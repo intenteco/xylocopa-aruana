@@ -1,0 +1,79 @@
+import "vibe:0.1/math" as math;
+requires [capability("capability.invoke")];
+
+// xylocopa-aruana runtime actuation. Hexapod tarsi stay on the ground datum.
+// Hooks: on_spawn, on_tick, on_trigger, on_macro, summarize_observation.
+
+pure fn clamp(x: f64, lo: f64, hi: f64) -> f64 {
+    if x < lo { return lo; }
+    if x > hi { return hi; }
+    return x;
+}
+
+pure fn on_spawn(terrain_y: f64, epoch_year: f64) {
+    return {
+        entity_iri: "https://ecopunk.org/entity/taxa/xylocopa-aruana",
+        domain: "biosphere",
+        grounded_datum_y_m: terrain_y,
+        tarsal_contact_y: 0.0,
+        mechanism_state: "RestFoldedWings",
+        epoch_year: clamp(epoch_year, 2013.0, 2026.0),
+        non_violent: true
+    };
+}
+
+pure fn on_tick(speed_ms: f64, time_s: f64, wind_ms: f64) {
+    let two_pi = 6.283185307179586;
+    let breath = 0.5 + 0.5 * math.sin(two_pi * 1.6 * time_s);
+    let gait = clamp(speed_ms / 0.08, 0.0, 1.0);
+    let buzz = 0.5 + 0.5 * math.sin(two_pi * 140.0 * time_s * 0.001);
+    return {
+        morph_AbdomenRespirationPulse: breath,
+        morph_MandibleGape: clamp(gait * 0.35, 0.0, 1.0),
+        clip_weight_RestFoldedWings: 1.0 - gait,
+        clip_weight_TripodWalkGait: gait,
+        clip_weight_BuzzPollinationSonication: buzz * (1.0 - gait),
+        clip_weight_FlowerNectarHover: clamp(wind_ms / 6.0, 0.0, 1.0) * 0.2,
+        tarsal_contact_y: 0.0
+    };
+}
+
+pure fn on_trigger(trigger_id: f64, distance_m: f64) {
+    let near_flower = if distance_m < 0.4 { 1.0 } else { 0.0 };
+    let canopy = if distance_m < 1.5 { 1.0 } else { 0.0 };
+    let retreat = if distance_m < 0.8 { 1.0 } else { 0.0 };
+    return {
+        trigger_id: trigger_id,
+        trigger_buzz_pollination: near_flower,
+        trigger_myrmecochory_seed_carry: if distance_m < 0.15 { 1.0 } else { 0.0 },
+        trigger_eucalypt_canopy_alighting: canopy,
+        trigger_nonviolent_alert_retreat: retreat,
+        non_violent: true
+    };
+}
+
+pure fn on_macro(macro_id: f64, time_of_day_01: f64) {
+    let day = if time_of_day_01 > 0.22 && time_of_day_01 < 0.82 { 1.0 } else { 0.0 };
+    return {
+        macro_id: macro_id,
+        diurnal_activity: day,
+        season_or_epoch_blend: clamp(time_of_day_01, 0.0, 1.0)
+    };
+}
+
+pure fn summarize_observation(satiety_01: f64, proximity_m: f64) {
+    return {
+        entity_iri: "https://ecopunk.org/entity/taxa/xylocopa-aruana",
+        binomial: "Xylocopa aruana",
+        satiety_01: clamp(satiety_01, 0.0, 1.0),
+        proximity_m: proximity_m,
+        non_violent: true,
+        summary: "xylocopa-aruana nominal; SKL2 rig, EONT triggers, and GTOP sockets addressable"
+    };
+}
+
+let sample_spawn = on_spawn(0.0, 2024.0);
+let sample_tick = on_tick(0.01, 0.4, 0.2);
+let sample_trigger = on_trigger(1.0, 0.3);
+let sample_macro = on_macro(1.0, 0.45);
+let sample_summary = summarize_observation(0.6, 1.2);

@@ -1,0 +1,13 @@
+{
+  "schema": "synth.project/v2",
+  "name": "xylocopa-aruana",
+  "domain": "biosphere",
+  "asset_kind": "fauna",
+  "work_packet": "TW-17",
+  "entity_iri": "https://ecopunk.org/entity/taxa/xylocopa-aruana",
+  "entry_source": "source/xylocopa-aruana.vibe",
+  "actuation_source": "source/actuation.vibe",
+  "manifest": "manifest.q42.yaml",
+  "license": "CC-BY-NC-ND-4.0",
+  "fiction": false
+}

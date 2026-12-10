@@ -1,0 +1,246 @@
+{
+  "schema_version": "yaml-ld-q42/v2",
+  "asset_schema": "hmc-asset-schema/v2",
+  "@id": "https://ecopunk.org/entity/taxa/xylocopa-aruana",
+  "slug": "xylocopa-aruana",
+  "title": "Great carpenter bee (Xylocopa aruana)",
+  "source_repo": "eco-intent",
+  "asset_class": "fauna",
+  "spatial_topology": {
+    "coordinate_frame": {
+      "up": "+Y",
+      "forward": "+Z",
+      "units": "m",
+      "pivot_convention": "base_centered_ground_contact"
+    },
+    "aabb_min_m": [
+      -0.01023,
+      0.0,
+      -0.0175
+    ],
+    "aabb_max_m": [
+      0.01023,
+      0.03381,
+      0.01308
+    ],
+    "bounding_sphere_m": 0.02535,
+    "streaming": {
+      "priority_weight": 0.7,
+      "hlod_mergeable": false
+    },
+    "render_profiles": {
+      "holo": {
+        "entry": "dist/xylocopa-aruana-pbr.10d",
+        "section": "HOLO:0x0306",
+        "harmonic_order_max": 12
+      },
+      "lod0": {
+        "entry": "dist/lods/lod0.10d",
+        "screen_px_min": 160
+      },
+      "lod1": {
+        "entry": "dist/lods/lod1.10d",
+        "screen_px_min": 64
+      },
+      "lod2": {
+        "entry": "dist/lods/lod2.10d",
+        "screen_px_min": 24
+      },
+      "impostor": {
+        "entry": "dist/lods/xylocopa-aruana.impo",
+        "oct_grid": [
+          8,
+          8
+        ],
+        "screen_px_min": 4
+      }
+    },
+    "collision_hulls": {
+      "simple": [
+        {
+          "shape": "capsule",
+          "radius_m": 0.35,
+          "half_height_m": 0.55
+        }
+      ],
+      "complex": {
+        "entry": "dist/lods/lod1.10d",
+        "purpose": [
+          "foot_trace",
+          "decal_projection"
+        ]
+      }
+    },
+    "visibility_proxies": {
+      "occlusion_blocker": null,
+      "not_applicable_reason": "Non-occluder asset_class=fauna",
+      "shadow_proxy": "dist/lods/lod2.10d",
+      "sdf_gi_volume": {
+        "entry": "dist/xylocopa-aruana-pbr.10d",
+        "section": "HOLO:0x0306"
+      }
+    }
+  },
+  "physics_matter": {
+    "dynamics": {
+      "body_type": "kinematic_articulated",
+      "mass_kg": 0.0004,
+      "friction_static": 0.75,
+      "friction_dynamic": 0.58,
+      "restitution": 0.05
+    },
+    "surface_materials": [
+      {
+        "tag": "ecopunk:Mat_fauna",
+        "traction": 0.7
+      }
+    ],
+    "fracture_destructibility": {
+      "destructible": false,
+      "not_applicable_reason": "Non-violent commons preservation invariant"
+    },
+    "thermodynamics_weathering": {
+      "thermal_emission_c": 36.0,
+      "ignition_temp_c": null,
+      "wetness_porosity": 0.35,
+      "accumulation_up_mask": true
+    }
+  },
+  "kinematics_animation": {
+    "rig": {
+      "section": "SKL2",
+      "joint_count": 37,
+      "root_joint_index": 0
+    },
+    "ik_targets": [
+      {
+        "id": "ik_ground_contact",
+        "mode": "terrain_plant"
+      }
+    ],
+    "secondary_motion": {
+      "spring_chains": [],
+      "wind_hierarchy_vcol": null
+    },
+    "state_graph": {
+      "default_clip": "RestFoldedWings",
+      "clips": {
+        "RestFoldedWings": {
+          "duration_s": 1.2,
+          "looping": true,
+          "stride_m": 0.0
+        },
+        "TripodWalkGait": {
+          "duration_s": 0.8,
+          "looping": true,
+          "stride_m": 0.00805
+        },
+        "BuzzPollinationSonication": {
+          "duration_s": 1.0,
+          "looping": true,
+          "stride_m": 0.0
+        },
+        "FlowerNectarHover": {
+          "duration_s": 0.6,
+          "looping": false,
+          "stride_m": 0.0
+        }
+      }
+    },
+    "not_applicable_reason": null,
+    "morph_targets": [
+      "morph_AbdomenRespirationPulse",
+      "morph_MandibleGape"
+    ]
+  },
+  "interactions_affordances": {
+    "trigger_volumes": [
+      {
+        "id": "trigger_buzz_pollination",
+        "shape": "sphere",
+        "radius_m": 0.4,
+        "kind": "flower_visit"
+      },
+      {
+        "id": "trigger_myrmecochory_seed_carry",
+        "shape": "sphere",
+        "radius_m": 0.15,
+        "kind": "seed_carry"
+      },
+      {
+        "id": "trigger_eucalypt_canopy_alighting",
+        "shape": "sphere",
+        "radius_m": 1.5,
+        "kind": "perch"
+      },
+      {
+        "id": "trigger_nonviolent_alert_retreat",
+        "shape": "sphere",
+        "radius_m": 0.8,
+        "kind": "yield"
+      }
+    ],
+    "smart_object_slots": [
+      {
+        "affordance_iri": "ecopunk:InspectableSpecimen",
+        "max_concurrent": 4,
+        "preconditions": []
+      }
+    ],
+    "state_machine": {
+      "script_abi": "vibe:0.1/actuation-scalar",
+      "controller": "source/actuation.vibe",
+      "trust_principal": "PermissiveCommons"
+    },
+    "navigation_markup": {
+      "navmesh_carve": "dynamic_obstacle",
+      "traversal_cost_multiplier": 1.0
+    },
+    "eont_section": "EONT:SectionType=17"
+  },
+  "sensory_spectral_acoustic": {
+    "surface_optical": {
+      "albedo": "dist/xylocopa-aruana-albedo.png",
+      "normal": "dist/xylocopa-aruana-normal.png",
+      "orm": "dist/xylocopa-aruana-orm.png"
+    },
+    "acoustic_profile": {
+      "cues": [
+        {
+          "id": "cue.primary",
+          "entry": "dist/xylocopa-aruana-cue.qac",
+          "loudness_db_1m": 62.0,
+          "note": "deep carpenter-bee flight buzz"
+        }
+      ]
+    },
+    "non_visual_stimuli": {
+      "emf_entry": "dist/xylocopa-aruana-field.emf",
+      "m64_entry": "dist/xylocopa-aruana-substrate.m64"
+    }
+  },
+  "persistence_provenance": {
+    "serialization": {
+      "delta_fields": [
+        "world_pos64",
+        "yaw_rad",
+        "state_id"
+      ],
+      "dirty_bit_mask_bits": 16
+    },
+    "provenance_rights": {
+      "creator": "Timothy Charles Holborn",
+      "license_spdx": "CC-BY-NC-ND-4.0",
+      "human_rights_note": "UDHR Article 27(2) and ICESCR Article 15(1)(c); Permissive Commons"
+    },
+    "historical_epoch_clock": {
+      "valid_from_year": 2013,
+      "valid_to_year": 2026
+    },
+    "inventory_yield": {
+      "stowable": false,
+      "inspection_lore_q42": "dist/taxon.q42"
+    },
+    "diagnostic_face": "robust glossy black abdomen and bright yellow thoracic pile"
+  }
+}

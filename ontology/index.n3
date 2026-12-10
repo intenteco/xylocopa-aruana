@@ -1,0 +1,15 @@
+@prefix qualia: <https://qualiadb.org/ontology/> .
+@prefix ecopunk: <https://ecopunk.org/ontology/biosphere#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+
+<https://ecopunk.org/entity/taxa/xylocopa-aruana> a ecopunk:TaxonEmbodiment ;
+    dct:title "Xylocopa aruana — Great carpenter bee" ;
+    dct:creator "Timothy Charles Holborn" ;
+    dct:license <https://creativecommons.org/licenses/by-nc-nd/4.0/> ;
+    qualia:stratumL0 "tarsal_contact_and_substrate_m64" ;
+    qualia:stratumL1 "skl2_hexapod_joint_tree" ;
+    qualia:stratumL2 "abdomen_pulse_and_mandible_gape_mrp1" ;
+    qualia:stratumL3 "chitin_cuticle_bsdf" ;
+    qualia:stratumL4 "campaniform_and_chordotonal_afferents" ;
+    qualia:stratumL5 "flower_perch_and_seed_carry_sockets" ;
+    qualia:stratumL6QuantumPhysics "principled_bsdf_photonic_pbr_and_cuticle_emf" .

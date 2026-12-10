@@ -1,0 +1,21 @@
+@prefix ecopunk: <https://ecopunk.org/ontology/biosphere#> .
+@prefix dwc: <http://rs.tdwg.org/dwc/terms/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://ecopunk.org/entity/taxa/xylocopa-aruana> a ecopunk:TaxonEmbodiment , dwc:Taxon ;
+    dwc:scientificName "Xylocopa aruana" ;
+    dwc:vernacularName "Great carpenter bee" ;
+    dwc:family "Apidae" ;
+    dwc:order "Hymenoptera" ;
+    ecopunk:adultBodyLengthM "0.023"^^xsd:double ;
+    ecopunk:adultMassKg "0.0004"^^xsd:double ;
+    ecopunk:bodyPlan "hexapod" ;
+    ecopunk:note "robust glossy black abdomen and bright yellow thoracic pile. Dimensions are published handbook midpoints for rigging, not a survey of a private site. Observation is non-violent." .
+
+<https://ecopunk.org/entity/taxa/xylocopa-aruana> ecopunk:hasAffordance <https://ecopunk.org/entity/taxa/xylocopa-aruana#trigger_buzz_pollination> ,
+    <https://ecopunk.org/entity/taxa/xylocopa-aruana#trigger_myrmecochory_seed_carry> ,
+    <https://ecopunk.org/entity/taxa/xylocopa-aruana#trigger_eucalypt_canopy_alighting> ,
+    <https://ecopunk.org/entity/taxa/xylocopa-aruana#trigger_nonviolent_alert_retreat> .
+<https://ecopunk.org/entity/taxa/xylocopa-aruana> ecopunk:hasSocket <https://ecopunk.org/entity/taxa/xylocopa-aruana#socket_tarsus_ground> ,
+    <https://ecopunk.org/entity/taxa/xylocopa-aruana#socket_mandible_carry> ,
+    <https://ecopunk.org/entity/taxa/xylocopa-aruana#socket_perch> .
