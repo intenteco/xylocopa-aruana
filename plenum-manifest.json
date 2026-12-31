@@ -1,7 +1,7 @@
 {
   "schema_version": "yaml-ld-q42/v2",
   "asset_schema": "hmc-asset-schema/v2",
-  "@id": "https://ecopunk.org/entity/taxa/xylocopa-aruana",
+  "@id": "https://ns.civics.au/ecopunk/entity/taxa/xylocopa-aruana",
   "slug": "xylocopa-aruana",
   "title": "Great carpenter bee (Xylocopa aruana)",
   "source_repo": "eco-intent",

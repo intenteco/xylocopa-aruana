@@ -1,5 +1,5 @@
 schema: "yaml-ld-q42/v2"
-"@id": "https://ecopunk.org/entity/taxa/xylocopa-aruana"
+"@id": "https://ns.civics.au/ecopunk/entity/taxa/xylocopa-aruana"
 "@type": "HypermediaAssetManifest"
 name: "xylocopa-aruana"
 slug: "xylocopa-aruana"
@@ -36,3 +36,18 @@ maturity_tier: "M0"
 provenance:
   was_derived_from: "urn:sha256:b35bb2529cd5fdaca1abe04d5793259303a318b466a0ffec8ab9466d29432833"
   pre_upgrade_sha256: "b35bb2529cd5fdaca1abe04d5793259303a318b466a0ffec8ab9466d29432833"
+
+spatial_boundaries:
+  aabb_min_m: [-0.0102, 0.0, -0.0175]
+  aabb_max_m: [0.0102, 0.0338, 0.0131]
+  coordinate_frame: "right_handed_y_up_meters"
+
+multi_scale_layers:
+  - "L0Continuum"
+  - "L1RigidArticulatedPgaXpbd"
+  - "L2SoftBodyFluid"
+  - "L3MolecularChemical"
+  - "L4CellularBiological"
+  - "L5EcologicalGeomorphic"
+  - "L6QuantumPhysics"
+human_review_status: "PENDING_HUMAN_REVIEW"

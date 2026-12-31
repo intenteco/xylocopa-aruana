@@ -61,7 +61,7 @@
   "scope": "native readback PNG projection; not model acceptance or an adapter capability receipt",
   "source": {
     "bytes": 119936,
-    "path": "\\\\?\\C:\\github\\eco-intent\\xylocopa-aruana\\dist\\xylocopa-aruana.10d",
+    "path": "\\/?/<workspace>/eco-intent/xylocopa-aruana/dist/xylocopa-aruana.10d",
     "sha256": "dcca5eefa6fb7e44714d40439f7d37c6ceb637dd4295ff362bb7157a4b579eca"
   },
   "textures": {

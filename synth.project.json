@@ -4,7 +4,7 @@
   "domain": "biosphere",
   "asset_kind": "fauna",
   "work_packet": "TW-17",
-  "entity_iri": "https://ecopunk.org/entity/taxa/xylocopa-aruana",
+  "entity_iri": "https://ns.civics.au/ecopunk/entity/taxa/xylocopa-aruana",
   "entry_source": "source/xylocopa-aruana.vibe",
   "actuation_source": "source/actuation.vibe",
   "manifest": "manifest.q42.yaml",
