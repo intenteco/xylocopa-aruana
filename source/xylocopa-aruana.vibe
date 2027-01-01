@@ -67,11 +67,8 @@ let bsdf = capability.invoke("hypermedia.surface.compile_bsdf_graph", {
     roughness: 0.40000, metallic: 0.04000,
     ior: 1.5, coat_weight: 0.0, thin_film_nm: 0.0
 });
-let pbr_base = capability.invoke("hypermedia.manifold.compile_10d_pbr", {
-    mesh: frame_mesh, source_10d: unwrapped.container_10d, tangents: mikkt.tangents, bsdf_graph: bsdf.bsdf_json,
-    colour_map: surface_pbr_set.colour, normal_map: surface_pbr_set.normal, orm_map: surface_pbr_set.orm,
-    albedo: surface_maps.colour, entity_iri: "https://ns.civics.au/ecopunk/entity/taxa/xylocopa-aruana", topology: true, spatial_index: true
-});
+let pbr_base = capability.invoke("hypermedia.manifold.compile_10d_pbr", {mesh: frame_mesh, source_10d: unwrapped.container_10d, tangents: mikkt.tangents, bsdf_graph: bsdf.bsdf_json,
+    entity_iri: "https://ns.civics.au/ecopunk/entity/taxa/xylocopa-aruana", topology: true, spatial_index: true});
 
 let skl2 = capability.invoke("hypermedia.kinetics.compile_skl2_rig", {
     source: pbr_base,
@@ -176,8 +173,8 @@ let xpbd_state = capability.invoke("hypermedia.kinetics.step_island_xpbd", {
 });
 let lod1_mesh = capability.invoke("hypermedia.manifold.simplify", { mesh: frame_mesh, mode: "decimate", target_triangles: 900, max_error: 0.00092 });
 let lod2_mesh = capability.invoke("hypermedia.manifold.simplify", { mesh: frame_mesh, mode: "decimate", target_triangles: 280, max_error: 0.00230 });
-let lod1_10d = capability.invoke("hypermedia.manifold.compile_10d_pbr", { mesh: lod1_mesh, albedo: surface_maps.colour, entity_iri: "https://ns.civics.au/ecopunk/entity/taxa/xylocopa-aruana#lod1", topology: true, spatial_index: true });
-let lod2_10d = capability.invoke("hypermedia.manifold.compile_10d_pbr", { mesh: lod2_mesh, albedo: surface_maps.colour, entity_iri: "https://ns.civics.au/ecopunk/entity/taxa/xylocopa-aruana#lod2", topology: true, spatial_index: true });
+let lod1_10d = capability.invoke("hypermedia.manifold.compile_10d_pbr", {mesh: lod1_mesh, entity_iri: "https://ns.civics.au/ecopunk/entity/taxa/xylocopa-aruana#lod1", topology: true, spatial_index: true});
+let lod2_10d = capability.invoke("hypermedia.manifold.compile_10d_pbr", {mesh: lod2_mesh, entity_iri: "https://ns.civics.au/ecopunk/entity/taxa/xylocopa-aruana#lod2", topology: true, spatial_index: true});
 let impostor_src = capability.invoke("hypermedia.manifold.compile_10d_pbr", {
     mesh: frame_mesh, bsdf_graph: bsdf.bsdf_json, entity_iri: "https://ns.civics.au/ecopunk/entity/taxa/xylocopa-aruana#impostor-src", topology: true, spatial_index: false
 });
