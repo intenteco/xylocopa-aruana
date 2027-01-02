@@ -61,13 +61,13 @@
   "scope": "native readback PNG projection; not model acceptance or an adapter capability receipt",
   "source": {
     "bytes": 1391104,
-    "path": "\\\\?\\C:\\github\\eco-intent\\xylocopa-aruana\\dist\\xylocopa-aruana-pbr.10d",
+    "path": "xylocopa-aruana/dist/xylocopa-aruana-pbr.10d",
     "sha256": "fd29293fbc0bf804cce54b00fd561693b563f81efd27a6c36fa4502d0fc6fca0"
   },
   "textures": {
     "asset_key": "outputs/xylocopa-aruana-pbr.10d",
     "auto_discovered": false,
-    "hmc_path": "C:\\github\\eco-intent\\xylocopa-aruana\\dist\\xylocopa-aruana.hmc",
+    "hmc_path": "xylocopa-aruana/dist/xylocopa-aruana.hmc",
     "hmc_sha256": "685406d3ec3b4ee0fb0ffb2a5aae78af35f4f91b743c1014d3de3654ed4ff580",
     "requested": 2,
     "resident": 2
